@@ -77,7 +77,7 @@ jobs:
         run: |
           set -Eeuo pipefail
           git clone -q --depth=1 ${INPUTS_REF:+-b "$INPUTS_REF"} \
-            https://gitlab.postmarketos.org/postMarketOS/pmaports.git "$PMAPORTS"
+            https://gitlab.nura.eco/nura/pmaports.git "$PMAPORTS"
           git -C "$PMAPORTS" log --oneline -1
           mkdir -p "$PMAPORTS/device/testing"
           cp -a device/device-"$DEVICE" device/linux-"$DEVICE" "$PMAPORTS/device/testing/"
