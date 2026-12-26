@@ -85,7 +85,7 @@ jobs:
       - name: Clonar pmaports y copiar el port
         run: |
           set -Eeuo pipefail
-          git clone -q --depth=1 https://gitlab.postmarketos.org/postMarketOS/pmaports.git "$PMAPORTS"
+          git clone -q --depth=1 https://gitlab.nura.eco/nura/pmaports.git "$PMAPORTS"
           mkdir -p "$PMAPORTS/device/testing"
           cp -a device/device-"$DEVICE" device/linux-"$DEVICE" "$PMAPORTS/device/testing/"
           ls -l "$PMAPORTS/device/testing/device-$DEVICE" | head -5
