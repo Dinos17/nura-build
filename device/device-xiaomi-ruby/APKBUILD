@@ -20,6 +20,7 @@ options="!check !archcheck"
 depends="
 	postmarketos-base
 	openssh
+	python3
 	"
 makedepends="devicepkg-dev"
 source="deviceinfo kernel-cmdline.conf modules-initfs

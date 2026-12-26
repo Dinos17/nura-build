@@ -135,7 +135,7 @@ jobs:
           set -Eeuo pipefail
           IMG_DIR="$WORK/chroot_native/home/pmos/rootfs"
           ROOT="$(find "$IMG_DIR" -maxdepth 1 -name "$DEVICE-root.img" | head -1)"
-          sudo env TMPDIR=/tmp bash tools/verify-ci-rootfs.sh "$ROOT"
+          sudo env TMPDIR=/tmp ROOTFS_UI="${{ inputs.ui }}" bash tools/verify-ci-rootfs.sh "$ROOT"
 
       - name: Inyectar Mesa con Mali-G68 en la imagen
         env:

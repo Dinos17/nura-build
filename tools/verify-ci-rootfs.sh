@@ -15,6 +15,7 @@
 set -Eeuo pipefail
 
 TARGET=${1:?uso: $0 <imagen | directorio | dispositivo>}
+UI=${ROOTFS_UI:-plasma-mobile}
 # En el telefono el temporal vive en Termux; en un runner de GitHub no existe.
 TMP=${TMPDIR:-}
 if [ -z "$TMP" ]; then
@@ -180,9 +181,14 @@ check_file /etc/systemd/system/plasma-mobile.service.d/10-nura-software.conf \
 check_file /etc/systemd/system/plasma-mobile.service.d/20-nura-notty.conf \
            'ConditionPathExists=/dev/dri/card0'
 
-echo "== Plasma / red / GPU userspace"
-check_file /usr/bin/plasmashell
-check_file /usr/bin/kwin_wayland
+echo "== UI / red / GPU userspace"
+if [ "$UI" = "plasma-mobile" ]; then
+    check_file /usr/bin/plasmashell
+    check_file /usr/bin/kwin_wayland
+elif [ "$UI" != "console" ]; then
+    echo "UI no soportada: $UI"
+    exit 2
+fi
 check_file /usr/lib/libgallium-*.so
 check_file /usr/bin/NetworkManager
 check_file /usr/bin/sshd
